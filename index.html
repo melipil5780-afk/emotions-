@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Friendship Made Simple: Tiny Steps for Big Results</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        .header-box {
+            background: linear-gradient(to right, #4a90e2, #63b3ed);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        
+        .important-note {
+            background-color: #fff3cd;
+            border-left: 6px solid #ffc107;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            font-size: 1.1rem;
+        }
+        
+        .step-box {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            border-left: 6px solid #4a90e2;
+        }
+        
+        .step-number {
+            display: inline-block;
+            background-color: #4a90e2;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        .step-title {
+            font-size: 1.4rem;
+            color: #2c5282;
+            margin-bottom: 10px;
+        }
+        
+        .tiny-step {
+            background-color: #e8f4fd;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border-left: 4px solid #63b3ed;
+        }
+        
+        .what-to-say {
+            background-color: #f0fff4;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border-left: 4px solid #38a169;
+        }
+        
+        .fear-box {
+            background-color: #fff5f5;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border-left: 4px solid #fc8181;
+        }
+        
+        .practice-area {
+            margin-top: 20px;
+        }
+        
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #cbd5e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            min-height: 80px;
+            margin-top: 10px;
+            resize: vertical;
+        }
+        
+        .checkbox-container {
+            display: flex;
+            align-items: center;
+            margin-top: 15px;
+            padding: 10px;
+            background-color: #f7fafc;
+            border-radius: 8px;
+        }
+        
+        input[type="checkbox"] {
+            margin-right: 12px;
+            width: 22px;
+            height: 22px;
+            accent-color: #4a90e2;
+        }
+        
+        .simple-button {
+            background-color: #4a90e2;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            margin: 10px 5px;
+            transition: background-color 0.3s;
+        }
+        
+        .simple-button:hover {
+            background-color: #2c5282;
+        }
+        
+        .reminder {
+            background-color: #edf2f7;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-style: italic;
+        }
+        
+        .progress-bar {
+            height: 20px;
+            background-color: #e2e8f0;
+            border-radius: 10px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background-color: #4a90e2;
+            width: 0%;
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+        
+        @media (max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+            
+            .header-box {
+                padding: 20px 15px;
+            }
+            
+            h1 {
+                font-size: 1.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header-box">
+        <h1>Friendship Made Simple</h1>
+        <p>Tiny Steps for When It Feels Scary</p>
+    </div>
+    
+    <div class="important-note">
+        <h3>✨ Important to Know:</h3>
+        <p>If you're afraid to start conversations or fear rejection, you're not alone. Most people feel this way! This guide breaks everything into TINY steps you can handle.</p>
+    </div>
+    
+    <div id="stepsContainer">
+        <!-- Steps will be added by JavaScript -->
+    </div>
+    
+    <div class="step-box">
+        <div class="step-number">✓</div>
+        <h3 class="step-title">Your Progress</h3>
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <p id="progressText">0 of 7 tiny steps completed</p>
+        <button class="simple-button" onclick="resetProgress()">Reset Progress</button>
+    </div>
+    
+    <div class="step-box">
+        <h3 class="step-title">When You Feel Scared, Remember:</h3>
+        <div class="reminder">
+            <p>🔹 Everyone worries about being rejected sometimes</p>
+            <p>🔹 Most people are happy when someone talks to them first</p>
+            <p>🔹 If someone says "no" or seems busy, it's usually NOT about you</p>
+            <p>🔹 Small steps are better than no steps</p>
+            <p>🔹 You can always start again tomorrow</p>
+        </div>
+    </div>
+
+    <script>
+        // Ultra-simple steps for those who struggle with initiation
+        const simpleSteps = [
+            {
+                id: 1,
+                title: "Week 1: Just Be Visible",
+                description: "Don't talk yet. Just get comfortable being around people.",
+                tinySteps: [
+                    "Sit where people can see you",
+                    "Make eye contact and smile (just 1-2 seconds)",
+                    "Nod when someone says something interesting"
+                ],
+                whatToSay: "No talking needed this week!",
+                fearTip: "If you're nervous, remember: you're just practicing being present, not performing."
+            },
+            {
+                id: 2,
+                title: "Week 2: Simple Greetings",
+                description: "One or two words. That's all.",
+                tinySteps: [
+                    "Say 'hi' or 'hello' to 1 person each day",
+                    "Say 'morning' when you arrive",
+                    "Say 'bye' when you leave"
+                ],
+                whatToSay: [
+                    "Just 'hi' or 'hello'",
+                    "A simple 'morning'",
+                    "'See you tomorrow'"
+                ],
+                fearTip: "If they don't respond, they might not have heard you. Try again tomorrow."
+            },
+            {
+                id: 3,
+                title: "Week 3: Ask One Simple Question",
+                description: "Questions are easier than talking about yourself.",
+                tinySteps: [
+                    "Ask about the program: 'How's the assignment going?'",
+                    "Ask about time: 'When is the next class?'",
+                    "Ask for simple help: 'Do you have a pen?'"
+                ],
+                whatToSay: [
+                    "'How was class today?'",
+                    "'Do you understand this part?'",
+                    "'Could you repeat that time?'"
+                ],
+                fearTip: "People usually like answering simple questions. It's not a big request."
+            },
+            {
+                id: 4,
+                title: "Week 4: Give a Small Compliment",
+                description: "People remember compliments. Keep them simple and real.",
+                tinySteps: [
+                    "Compliment something they're wearing",
+                    "Say 'good idea' about something they said",
+                    "Say 'that was helpful' if they help you"
+                ],
+                whatToSay: [
+                    "'I like your bag'",
+                    "'That's a good point'",
+                    "'Thanks, that helped'"
+                ],
+                fearTip: "Genuine compliments are almost never rejected. People usually say 'thank you'."
+            },
+            {
+                id: 5,
+                title: "Week 5: Extend One Tiny Invitation",
+                description: "The smallest invitation possible.",
+                tinySteps: [
+                    "'Do you want to sit here?'",
+                    "'Want to walk to the break room together?'",
+                    "'Should we compare notes?'"
+                ],
+                whatToSay: [
+                    "'Want to grab water?' (literally just water)",
+                    "'Mind if I sit here?'",
+                    "'Should we check this together?'"
+                ],
+                fearTip: "If they say no, it's okay. It usually means they're busy, not that they dislike you."
+            },
+            {
+                id: 6,
+                title: "Week 6: Follow Up Once",
+                description: "Show you remember something they said.",
+                tinySteps: [
+                    "Ask about something they mentioned before",
+                    "'How did that thing go?'",
+                    "'Did you finish that assignment?'"
+                ],
+                whatToSay: [
+                    "'How was your weekend?' (if they mentioned plans)",
+                    "'Did that thing work out?'",
+                    "'How did the meeting go?'"
+                ],
+                fearTip: "People are impressed when you remember things. Even if you get details wrong, they'll appreciate you trying."
+            },
+            {
+                id: 7,
+                title: "Week 7: Share Something Small",
+                description: "One piece of information about yourself.",
+                tinySteps: [
+                    "Share one thing you found interesting in class",
+                    "Mention a movie or show you liked",
+                    "Say one thing you're working on"
+                ],
+                whatToSay: [
+                    "'I found this part interesting'",
+                    "'I saw this movie, it was good'",
+                    "'I'm trying to understand this topic'"
+                ],
+                fearTip: "Sharing something small makes you more real to others. It's not oversharing."
+            }
+        ];
+
+        // Create the step boxes
+        const stepsContainer = document.getElementById('stepsContainer');
+        
+        simpleSteps.forEach(step => {
+            const stepBox = document.createElement('div');
+            stepBox.className = 'step-box';
+            
+            // Create what to say list if it exists
+            let whatToSayHTML = '';
+            if (Array.isArray(step.whatToSay)) {
+                whatToSayHTML = '<div class="what-to-say"><strong>Actual words you can say:</strong><ul>';
+                step.whatToSay.forEach(item => {
+                    whatToSayHTML += `<li>"${item}"</li>`;
+                });
+                whatToSayHTML += '</ul></div>';
+            } else {
+                whatToSayHTML = `<div class="what-to-say"><strong>What to do:</strong><p>${step.whatToSay}</p></div>`;
+            }
+            
+            // Create tiny steps list
+            let tinyStepsHTML = '';
+            step.tinySteps.forEach(tinyStep => {
+                tinyStepsHTML += `<div class="tiny-step">${tinyStep}</div>`;
+            });
+            
+            stepBox.innerHTML = `
+                <div class="step-number">${step.id}</div>
+                <h3 class="step-title">${step.title}</h3>
+                <p><strong>Goal:</strong> ${step.description}</p>
+                
+                ${tinyStepsHTML}
+                
+                ${whatToSayHTML}
+                
+                <div class="fear-box">
+                    <strong>If you're scared:</strong> ${step.fearTip}
+                </div>
+                
+                <div class="practice-area">
+                    <p><strong>Your notes for this step:</strong></p>
+                    <textarea id="notes-${step.id}" placeholder="Write what happened, how it felt, or ideas for next time..."></textarea>
+                    
+                    <div class="checkbox-container">
+                        <input type="checkbox" id="done-${step.id}" class="step-checkbox">
+                        <label for="done-${step.id}"><strong>I tried this step this week</strong> (Even trying part of it counts!)</label>
+                    </div>
+                </div>
+            `;
+            
+            stepsContainer.appendChild(stepBox);
+        });
+
+        // Progress tracking
+        const progressFill = document.getElementById('progressFill');
+        const progressText = document.getElementById('progressText');
+        
+        function updateProgress() {
+            const checkboxes = document.querySelectorAll('.step-checkbox:checked');
+            const completed = checkboxes.length;
+            const total = simpleSteps.length;
+            const percentage = (completed / total) * 100;
+            
+            progressFill.style.width = `${percentage}%`;
+            progressText.textContent = `${completed} of ${total} tiny steps completed`;
+            
+            // Save to localStorage
+            localStorage.setItem('simpleFriendshipProgress', completed);
+            
+            // Save notes
+            simpleSteps.forEach(step => {
+                const notes = document.getElementById(`notes-${step.id}`).value;
+                localStorage.setItem(`notes-${step.id}`, notes);
+            });
+            
+            // Celebrate progress
+            if (completed === total) {
+                progressText.innerHTML = `🎉 Amazing! You completed all ${total} steps! 🎉`;
+            } else if (completed > 0) {
+                progressText.innerHTML = `${completed} of ${total} tiny steps completed - You're doing great!`;
+            }
+        }
+        
+        // Load saved progress
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load checkboxes
+            const savedProgress = localStorage.getItem('simpleFriendshipProgress');
+            if (savedProgress) {
+                for (let i = 1; i <= parseInt(savedProgress); i++) {
+                    const checkbox = document.getElementById(`done-${i}`);
+                    if (checkbox) checkbox.checked = true;
+                }
+            }
+            
+            // Load notes
+            simpleSteps.forEach(step => {
+                const savedNotes = localStorage.getItem(`notes-${step.id}`);
+                if (savedNotes) {
+                    const textarea = document.getElementById(`notes-${step.id}`);
+                    if (textarea) textarea.value = savedNotes;
+                }
+            });
+            
+            updateProgress();
+            
+            // Add event listeners
+            document.querySelectorAll('.step-checkbox').forEach(checkbox => {
+                checkbox.addEventListener('change', updateProgress);
+            });
+            
+            document.querySelectorAll('textarea').forEach(textarea => {
+                textarea.addEventListener('input', updateProgress);
+            });
+        });
+        
+        // Reset progress function
+        function resetProgress() {
+            if (confirm("Are you sure you want to reset your progress? Your notes will be saved but checkboxes will be cleared.")) {
+                document.querySelectorAll('.step-checkbox').forEach(checkbox => {
+                    checkbox.checked = false;
+                });
+                updateProgress();
+            }
+        }
+    </script>
+</body>
+</html>
